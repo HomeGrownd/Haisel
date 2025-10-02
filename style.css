@@ -1,0 +1,48 @@
+:root{
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --primary:#0f172a;
+  --accent:#2563eb;
+  --muted:#6b7280;
+  --glass: rgba(255,255,255,0.6);
+  --radius:12px;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+*{box-sizing:border-box}
+body{margin:24px;background:linear-gradient(180deg,var(--bg),#eef2ff);color:var(--primary);}
+.cv-wrap{max-width:900px;margin:0 auto;display:grid;grid-template-columns:320px 1fr;gap:24px}
+.card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 8px 30px rgba(15,23,42,0.06)}
+
+/* sidebar */
+.profile{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.name{font-size:18px;font-weight:700}
+.role{font-size:13px;color:var(--muted)}
+.avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:22px;box-shadow:0 6px 20px rgba(37,99,235,0.12)}
+.contact{margin-top:6px;width:100%}
+.contact p{margin:6px 0;font-size:13px;color:var(--muted)}
+
+/* main */
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.summary{font-size:14px;color:var(--muted);line-height:1.4}
+h3{margin:0 0 10px 0;font-size:15px}
+.section{margin-top:16px}
+.skill-list{display:flex;flex-wrap:wrap;gap:8px}
+.skill{background:linear-gradient(90deg,var(--glass),#fff);padding:8px 10px;border-radius:10px;font-size:13px;color:var(--primary);border:1px solid rgba(15,23,42,0.04)}
+
+.exp{display:flex;gap:14px;margin-bottom:12px}
+.exp .meta{min-width:120px;font-size:13px;color:var(--muted)}
+.exp .body{flex:1}
+.muted{color:var(--muted);font-size:13px}
+
+.btn-print{text-decoration:none;padding:8px 12px;border-radius:8px;border:1px solid rgba(15,23,42,0.06);color:var(--primary);font-size:13px}
+
+@media(max-width:880px){
+  .cv-wrap{grid-template-columns:1fr;}
+  .avatar{width:64px;height:64px;font-size:18px}
+}
+
+@media print{
+  body{background:white;margin:0}
+  .cv-wrap{max-width:100%;box-shadow:none}
+  .card{box-shadow:none;border-radius:0;padding:12px}
+}
